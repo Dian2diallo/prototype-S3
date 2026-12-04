@@ -1,0 +1,25 @@
+PROTOTYPE S3 V3.0.2 — FICHIERS CORRIGÉS
+
+Contenu :
+- index.html
+- data.js
+- script.js
+- style.css
+
+Installation :
+1. Décompresser le ZIP dans un même dossier.
+2. Garder les quatre fichiers ensemble.
+3. Ouvrir index.html dans un navigateur.
+4. Attendre le chargement des 4 lignes locales.
+5. Cliquer sur « Exécuter les 6 tests ».
+
+Corrections intégrées :
+- gestion explicite de l'état « Aucun résultat » dans setView();
+- distinction clairement affichée entre le mock local de 4 lignes et le fichier commun de 43 lignes;
+- T03 conserve CLI-002 car c'est l'identifiant présent dans le data.js local fourni;
+- T06 local conserve SIM-BL-0001 : il appartient à SIM-CHF-01, alors que le profil testé est SIM-CHF-02;
+- vérification T06 sur le jeu commun de 43 lignes à effectuer séparément avec les identifiants de ce fichier.
+
+Important :
+Ce prototype utilise toujours un mock local de 4 lignes. Il n'est pas connecté au CSV commun de 43 lignes.
+Les tests automatiques de la console sont des tests locaux du code. Exécuter les six scénarios dans un navigateur et conserver les captures de la version publiée avant de déclarer la recette terminée.

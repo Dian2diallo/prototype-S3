@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TSK Smart Fleet 360 — Consultation BL · V3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <span class="tag">SIMULATION · LOCAL</span>
+    <h1>TSK Smart Fleet 360</h1>
+    <p>Consultation et filtrage des bons de livraison — Prototype V3</p>
+  </div>
+  <div class="top-actions">
+    <span id="updated">En attente du chargement</span>
+    <button id="simulate-error" class="btn danger" type="button">Simuler une erreur</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="notice">
+    <strong>Environnement de test uniquement.</strong>
+    Le jeu local ci-joint contient 4 lignes de démonstration reprises du prototype S2.
+    Il ne remplace pas le fichier commun SIMULATION de 43 lignes (source n°6).
+    Les champs absents de cette source de démonstration ne sont pas inventés.
+  </div>
+
+  <section id="loading" class="state loading">
+    <span class="spinner"></span>
+    <div><b>Chargement des bons de livraison…</b><small>Lecture du mock local versionné</small></div>
+  </section>
+
+  <section id="error" class="state error hidden">
+    <div><b>Impossible de charger les bons de livraison.</b><small id="error-message">Erreur simulée du mock local.</small></div>
+    <button id="retry" class="btn primary" type="button">Réessayer</button>
+  </section>
+
+  <section id="denied" class="state error hidden">
+    <div><b>Accès refusé</b><small>Le profil simulé ne dispose pas des droits nécessaires pour consulter ce BL.</small></div>
+    <button id="close-denied" class="btn" type="button">Fermer</button>
+  </section>
+
+  <section class="kpis">
+    <article><small>BL affichés</small><strong id="k-total">0</strong></article>
+    <article><small>Avec anomalie</small><strong id="k-anomaly">0</strong></article>
+    <article><small>À examiner / soumis</small><strong id="k-review">0</strong></article>
+    <article><small>Validés</small><strong id="k-valid">0</strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="filters">
+      <label class="wide">Recherche (SIM-BL, facture ou identifiant)
+        <input id="search" placeholder="Ex. SIM-BL-0001 ou SIM-2026-0041">
+      </label>
+      <label>Client<select id="client"><option value="">Tous les clients</option></select></label>
+      <label>Produit<select id="product"><option value="">Tous</option><option>GASOIL</option><option>ESSENCE</option><option>FIOUL</option></select></label>
+      <label>Statut livraison<select id="delivery"><option value="">Tous</option><option>A_PLANIFIER</option><option>EN_COURS</option><option>LIVRE</option><option>ANNULE</option></select></label>
+      <label>Validation documentaire<select id="validation"><option value="">Toutes (si disponible)</option><option>SOUMIS</option><option>A_CORRIGER</option><option>A_EXAMINER</option><option>VALIDE</option><option>REJETE</option><option>DOUBLON_ECARTE</option><option>ANNULE</option><option>NON_FOURNI</option></select></label>
+      <label>Date livraison — début<input type="date" id="from"></label>
+      <label>Date livraison — fin<input type="date" id="to"></label>
+    </div>
+    <div class="filter-foot">
+      <label class="check"><input type="checkbox" id="anomaly"> Uniquement les BL avec anomalie</label>
+      <span id="date-warning" class="warning hidden">La date de début dépasse la date de fin.</span>
+      <button id="reset" class="btn" type="button">Réinitialiser</button>
+    </div>
+  </section>
+
+  <section class="panel table-panel" id="table-panel">
+    <div class="table-head">
+      <div><h2>Liste des bons de livraison</h2><small id="count">0 résultat(s)</small></div>
+      <span class="tag">Mock local · v3.0.1</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Identifiant</th><th>Client</th><th>Date livraison</th><th>Produit</th><th>Volume livré / chargé</th><th>Statut livraison</th><th>Validation BL</th><th>Facture</th><th>Contrôle</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="empty" class="state hidden">
+    <div><b>Aucun bon de livraison trouvé</b><small>Aucun enregistrement ne correspond aux critères sélectionnés. Essayez de modifier ou réinitialiser les filtres.</small></div>
+  </section>
+
+  <section id="detail" class="panel hidden">
+    <div class="table-head"><h2 id="detail-title">Détail du BL</h2><button id="close-detail" class="btn" type="button">Fermer</button></div>
+    <div id="detail-content" class="detail-grid"></div>
+  </section>
+
+  <section class="panel tests">
+    <div class="table-head">
+      <div><h2>Console des six scénarios S3</h2><small>Les essais se lancent localement ; le résultat et l'heure sont consignés ci-dessous.</small></div>
+      <button id="run-tests" class="btn primary" type="button">Exécuter les 6 tests</button>
+    </div>
+    <div class="test-grid">
+      <article><b>T01 · Liste nominale</b><p>Chargement de toutes les lignes du mock fourni.</p></article>
+      <article><b>T02 · Identifiant précis</b><p>Recherche de SIM-BL-0001.</p></article>
+      <article><b>T03 · Filtres combinés</b><p>Client CLI-002 + anomalie uniquement (mock local).</p></article>
+      <article><b>T04 · Résultat vide</b><p>Recherche SIM-BL-9999.</p></article>
+      <article><b>T05 · Erreur chargement</b><p>Simulation d'une indisponibilité du mock.</p></article>
+      <article><b>T06 · Refus d'accès</b><p>Profil Chauffeur tentant d'ouvrir un BL hors périmètre.</p></article>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Test</th><th>Attendu</th><th>Obtenu</th><th>Verdict</th><th>Date / heure</th></tr></thead>
+        <tbody id="test-results"><tr><td colspan="5">Aucun test exécuté dans cette session.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel access">
+    <h2>Simulation des habilitations (T06)</h2>
+    <p>Profil fictif : Chauffeur SIM-CHF-02. Dans le mock local de 4 lignes, le test tente d'ouvrir SIM-BL-0001, attribué à SIM-CHF-01.</p>
+    <p><strong>Important :</strong> pour le fichier commun SIMULATION de 43 lignes, utiliser le BL et le chauffeur indiqués dans ce fichier. Le test local ci-dessous ne remplace pas cette vérification.</p>
+    <button id="try-denied" class="btn danger" type="button">Tester le refus d'accès</button>
+  </section>
+
+  <section class="panel contract">
+    <h2>Contrat de lecture du mock</h2>
+    <p><code>loadBL()</code> retourne <code>{ data, meta }</code>. <code>data</code> contient les lignes de BL ; <code>meta</code> précise la source, sa version, le nombre de lignes et le caractère synthétique. Les filtres sont appliqués localement avec une logique ET. Une recherche par identifiant peut retourner plusieurs lignes : aucun doublon n'est choisi automatiquement.</p>
+    <p><b>Provenance :</b> jeu de démonstration temporaire extrait des quatre exemples visibles dans le JS S2 fourni. Remplacement requis par le CSV commun source n°6 avant la recette sur le jeu commun. Mission : champ absent de la source de démonstration ; aucune mission n'est inventée.</p>
+  </section>
+</main>
+
+<footer>F&amp;M CORPORATE · TSK Smart Fleet 360 · Mamadou Dian DIALLO · V3.0.2 · Données fictives uniquement</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

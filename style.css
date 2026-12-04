@@ -1,0 +1,55 @@
+:root{--navy:#17365d;--blue:#2563a6;--ink:#1f2937;--muted:#64748b;--line:#e2e8f0;--bg:#f4f6f9;--red:#b91c1c;--green:#166534}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
+.topbar{background:var(--navy);color:white;padding:20px max(24px,calc((100% - 1440px)/2));display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.topbar h1{margin:6px 0 0;font-size:22px}
+.topbar p{margin:2px 0;color:#dbeafe}
+.tag{display:inline-block;background:#e8f0fb;color:#17365d;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:12px;color:#dbeafe;font-size:12px}
+.container{max-width:1440px;margin:22px auto;padding:0 22px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #d97706;padding:12px 15px;border-radius:7px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpis article,.panel,.state{background:white;border:1px solid var(--line);border-radius:8px;padding:16px}
+.kpis small,.detail-grid small{display:block;color:var(--muted);font-size:12px}
+.kpis strong{font-size:25px;color:var(--navy)}
+.panel{margin:14px 0}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(160px,1fr));gap:12px}
+.filters label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600}
+.filters .wide{grid-column:span 2}
+input,select{font:inherit;padding:9px 10px;border:1px solid #cbd5e1;border-radius:5px;background:white;color:var(--ink);min-width:0}
+.filter-foot,.table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.check{display:flex;align-items:center;gap:8px}
+.btn{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:5px;padding:8px 12px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.btn.danger{background:#fff1f2;color:var(--red);border-color:#fecaca}
+.btn.small{padding:5px 9px;font-size:12px}
+.warning{color:var(--red);font-weight:600}
+.table-head{margin:0 0 12px}
+.table-head h2,.panel h2{font-size:17px;color:var(--navy);margin:0}
+.table-head small{color:var(--muted)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:980px;font-size:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+th{background:#f8fafc;color:#475569;white-space:nowrap}
+td small{display:block;color:var(--muted)}
+tr.anomaly{background:#fff7f7}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#eff6ff;color:#1d4ed8;font-size:10px;font-weight:700;white-space:nowrap}
+.pill.good{background:#dcfce7;color:var(--green)}
+.pill.bad{background:#fee2e2;color:var(--red)}
+.state{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:14px 0}
+.state small{display:block;color:var(--muted);margin-top:4px}
+.state.error{background:#fff1f2;border-color:#fecaca;color:var(--red)}
+.loading{justify-content:flex-start}
+.spinner{width:22px;height:22px;border:3px solid #dbeafe;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.detail-grid,.test-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.detail-grid article,.test-grid article{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:11px}
+.detail-grid b{display:block;margin-top:4px;font-size:13px}
+.tests p,.access p,.contract p{color:#475569}
+.test-grid{margin:12px 0}
+.test-grid p{font-size:12px;margin-bottom:0}
+code{background:#eef2f7;padding:2px 5px;border-radius:3px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-grid,.test-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kpis,.filters,.detail-grid,.test-grid{grid-template-columns:1fr}.filters .wide{grid-column:auto}.topbar{padding:18px}.container{padding:0 12px}}
